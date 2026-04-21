@@ -5,7 +5,7 @@ Este proyecto automatiza la extracción de mensajes de un canal específico de *
 ## 🚀 Arquitectura del Flujo
 El flujo actúa como un puente inteligente que monitorea la actividad y organiza la información automáticamente.
 
-![Diagrama de Integración](flujo-make.png)
+![Diagrama de Integración](automacion-slack-sheets.png)
 
 ## 🛠️ Detalles Técnicos
 * **Disparador:** Monitoreo en tiempo real de un canal específico en el espacio de trabajo de Slack.
