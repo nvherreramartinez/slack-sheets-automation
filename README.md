@@ -1,24 +1,30 @@
-# Slack to Google Sheets Automation
+# slack-sheets-automation
 
-Este proyecto automatiza la extracción de mensajes de canales específicos de Slack y su registro organizado en una hoja de cálculo de Google Sheets utilizando **Make (anteriormente Integromat)**.
+Este proyecto automatiza la extracción de mensajes de un canal específico de **Slack** hacia **Google Sheets** mediante **Make**. Transforma la comunicación efímera en un registro estructurado y auditable de fecha, autor y contenido en tiempo real, optimizando el seguimiento de datos sin intervención manual.
 
-## 1. Arquitectura del Flujo
-El flujo de datos sigue la siguiente lógica:
-**Slack** (Canales seleccionados) → **Make** (Filtros y Procesamiento) → **Google Sheets** (Base de datos)
+## 🚀 Arquitectura del Flujo
+El flujo actúa como un puente inteligente que monitorea la actividad y organiza la información automáticamente.
 
-## 2. Componentes del Proyecto
-* **Trigger (Slack):** Escucha nuevos mensajes en canales públicos/privados seleccionados.
-* **Procesamiento (Make):**
-    * Filtra mensajes según el ID del canal.
-    * Extrae metadatos: Texto del mensaje, Nombre del Autor, Fecha y Canal.
-* **Destino (Google Sheets):** Inserta una nueva fila con el registro diario de cada interacción.
+![Diagrama de Integración](flujo-make.png)
 
-## 3. Requisitos Previos
-* Cuenta en [Make.com](https://www.make.com/).
-* Token de API de Slack (o conexión mediante el módulo nativo de Make).
-* Documento de Google Sheets con las columnas: `Fecha`, `Canal`, `Mensaje`, `Autor`.
+## 🛠️ Detalles Técnicos
+* **Disparador:** Monitoreo en tiempo real de un canal específico en el espacio de trabajo de Slack.
+* **Procesamiento:** Filtrado y mapeo de metadatos mediante Make (Integromat).
+* **Destino:** Registro organizado en Google Sheets con la siguiente estructura de columnas:
+    * `Fecha y Hora`
+    * `Canal`
+    * `Usuario`
+    * `Mensaje`
+    * `Tema`
 
-## 4. Configuración
-1. Importar el blueprint de Make (opcional si se comparte el JSON).
-2. Configurar el Webhook de Slack.
-3. Mapear los campos hacia la hoja de cálculo de destino.
+## 📦 Instalación y Replicación
+Para implementar esta automatización en tu propio entorno, seguí estos pasos:
+
+1. **Importar Escenario:** Descargá el archivo `blueprint-slack-to-sheets.json` de este repositorio.
+2. **Cargar en Make:** En tu panel de Make, creá un nuevo escenario y seleccioná la opción **"Import Blueprint"** desde el menú de configuración.
+3. **Conexiones:** * Vinculá tu cuenta de Slack y seleccioná el canal que deseás auditar.
+   * Conectá tu Google Sheets y mapeá las columnas según la estructura mencionada arriba.
+4. **Activar:** Guardá los cambios y activá el switch del escenario a **ON**.
+
+## 📝 Notas de Uso
+Este flujo está diseñado para mantener la integridad de los datos incluso en canales con alto volumen de mensajes, asegurando que cada interacción quede documentada para análisis posteriores o reportes de gestión.
